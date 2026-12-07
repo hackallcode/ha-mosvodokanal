@@ -1,0 +1,22 @@
+send_readings:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: mosvodokanal
+    contract:
+      example: "12345678"
+      selector:
+        text:
+    dry_run:
+      default: false
+      selector:
+        boolean:
+    notify:
+      default: true
+      selector:
+        boolean:
+    readings:
+      example: '{"100000001": 152.2, "100000002": 303.7}'
+      selector:
+        object:

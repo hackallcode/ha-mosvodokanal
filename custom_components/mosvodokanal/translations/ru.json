@@ -1,0 +1,204 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Вход в кабинет Мосводоканала",
+        "description": "Кабинет физлица onewind.mosvodokanal.ru: телефон или e-mail и пароль, как на сайте. Будут добавлены все договоры учётной записи, включая расторгнутые.",
+        "data": {
+          "username": "Телефон или e-mail",
+          "password": "Пароль"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Повторный вход",
+        "description": "Кабинет не принял сохранённые данные, введите пароль заново.",
+        "data": {
+          "username": "Телефон или e-mail",
+          "password": "Пароль"
+        }
+      },
+      "captcha": {
+        "title": "Капча",
+        "description": "После неудачных входов кабинет требует капчу. Введите символы с картинки.\n\n{captcha}",
+        "data": {
+          "captcha": "Символы с картинки"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Неверный логин или пароль",
+      "cannot_connect": "Не удалось связаться с кабинетом",
+      "invalid_captcha": "Символы не совпали, вот новая картинка"
+    },
+    "abort": {
+      "already_configured": "Эта учётная запись уже добавлена",
+      "reauth_successful": "Вход выполнен",
+      "no_contracts": "В кабинете нет договоров",
+      "wrong_account": "Введён логин другой учётной записи: добавьте её отдельной интеграцией"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Источники показаний",
+        "description": "Выберите датчик Home Assistant для каждого счётчика действующих договоров (поле: договор_заводской номер). Показания округляются вниз до целых м³.\\n\\n{meters}"
+      }
+    },
+    "abort": {
+      "no_active_contracts": "Нет действующих договоров, передавать показания некуда"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "readings_status": {
+        "name": "Показания",
+        "state": {
+          "sent": "Переданы",
+          "pending": "Ждут передачи",
+          "closed": "Приём закрыт",
+          "terminated": "Договор расторгнут"
+        },
+        "state_attributes": {
+          "period_start": {
+            "name": "Начало приёма"
+          },
+          "period_end": {
+            "name": "Конец приёма"
+          },
+          "period_date": {
+            "name": "Дата показаний"
+          },
+          "last_sent_period": {
+            "name": "Последний переданный период"
+          },
+          "last_sent_at": {
+            "name": "Переданы"
+          },
+          "prebill_status": {
+            "name": "Статус начисления"
+          },
+          "address": {
+            "name": "Адрес"
+          }
+        }
+      },
+      "balance": {
+        "name": "Баланс"
+      },
+      "debt": {
+        "name": "Задолженность"
+      },
+      "last_bill": {
+        "name": "Последний счёт"
+      },
+      "period_end": {
+        "name": "Приём показаний до"
+      },
+      "last_sent_period": {
+        "name": "Последняя передача"
+      },
+      "next_check": {
+        "name": "Ближайшая поверка"
+      },
+      "meter": {
+        "name": "Счётчик {serial}"
+      },
+      "meter_hot": {
+        "name": "Счётчик горячей воды {serial}"
+      },
+      "meter_cold": {
+        "name": "Счётчик холодной воды {serial}"
+      },
+      "holder": {
+        "name": "Владелец договора",
+        "state_attributes": {
+          "contract_date": {
+            "name": "Дата договора"
+          },
+          "contract_state": {
+            "name": "Состояние"
+          },
+          "contract_type": {
+            "name": "Тип договора"
+          },
+          "contract_since": {
+            "name": "Действует с"
+          },
+          "address": {
+            "name": "Адрес"
+          },
+          "object_type": {
+            "name": "Объект"
+          },
+          "flat": {
+            "name": "Квартира"
+          },
+          "area": {
+            "name": "Площадь, м²"
+          },
+          "residents": {
+            "name": "Проживающих"
+          },
+          "owners": {
+            "name": "Собственников"
+          },
+          "delivery": {
+            "name": "Доставка квитанций"
+          },
+          "social_benefits": {
+            "name": "Льготы"
+          }
+        }
+      },
+      "tariff_supply": {
+        "name": "Тариф водоснабжение",
+        "state_attributes": {
+          "basis": {
+            "name": "Основание"
+          }
+        }
+      },
+      "tariff_drainage": {
+        "name": "Тариф водоотведение",
+        "state_attributes": {
+          "basis": {
+            "name": "Основание"
+          }
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Обновить данные"
+      }
+    }
+  },
+  "services": {
+    "send_readings": {
+      "name": "Передать показания",
+      "description": "Передаёт показания всех счётчиков договора в кабинет Мосводоканала.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Учётная запись",
+          "description": "Учётная запись; нужна, если добавлено несколько."
+        },
+        "dry_run": {
+          "name": "Только проверить",
+          "description": "Собрать и проверить, ничего не отправляя."
+        },
+        "notify": {
+          "name": "Уведомить",
+          "description": "Показать результат уведомлением в Home Assistant."
+        },
+        "readings": {
+          "name": "Показания",
+          "description": "Заводской номер и показание в м³. Если не задано, берутся из датчиков, выбранных в настройках интеграции."
+        },
+        "contract": {
+          "name": "Договор",
+          "description": "Номер договора; можно не указывать, если действующий один."
+        }
+      }
+    }
+  }
+}
